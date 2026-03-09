@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valaki Enterprise</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GENERAL */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+/* ================= NAVBAR ================= */
+.custom-navbar {
+    background: linear-gradient(90deg, #1c1c1c, #343a40);
+    padding: 15px 0;
+    transition: all 0.4s ease;
+}
+
+.navbar-nav .nav-link {
+    color: #fff;
+    font-weight: 500;
+    margin-left: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Hover underline effect */
+.navbar-nav .nav-link::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: #ffc107;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* Sticky scroll effect */
+.scrolled {
+    background: #000 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+/* ================= HERO SECTION ================= */
+
+.video-section {
+    position: relative;
+    height: 75vh;
+    overflow: hidden;
+}
+
+.background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    z-index: -1;
+}
+
+.content {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    text-align: center;
+}
+
+.welcome-text {
+    letter-spacing: 5px;
+    animation: slideDown 1.5s ease-in-out;
+}
+
+.main-name {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ffc107, #fff, #ffc107);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes slideDown {
+    from {opacity:0; transform:translateY(-40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes shine {
+    0% {background-position:-200% center;}
+    100% {background-position:200% center;}
+}
+
+/* ================= SECTION STYLING ================= */
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* PRODUCTS */
+
+.product-card {
+    transition: 0.4s;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* WHY CHOOSE US */
+
+.icon-box {
+    font-size: 40px;
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+/* COUNTER */
+
+.counter {
+    font-size: 40px;
+    font-weight: bold;
+    color: #ffc107;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #111;
+    color: white;
+}
+
+footer {
+    background: #000;
+    color: #aaa;
+    padding: 20px 0;
+    text-align: center;
+}
+.section-heading {
+    font-weight: bold;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.section-heading::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: #ffc107;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+}
+
+.section-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-top: 20px;
+}
+
+/* Image Hover Effect */
+.vision-img,
+.mission-img {
+    transition: 0.4s;
+}
+
+.vision-img:hover,
+.mission-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-heading {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .section-text {
+        text-align: center;
+    }
+}
+/* ABOUT SECTION */
+.about-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #111, #1c1c1c);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.about-title span {
+    color: #ffc107;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* Image */
+.about-img {
+    transition: 0.4s;
+}
+
+.about-img:hover {
+    transform: scale(1.05);
+}
+
+/* Experience Badge */
+.experience-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: #ffc107;
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: float 3s ease-in-out infinite;
+}
+
+.experience-box h2 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.experience-box p {
+    margin: 0;
+    font-size: 14px;
+}
+/* ================= FOOTER ================= */
+
+.footer-section {
+    position: relative;
+    background: url('./asset/gettyimages-92233384-1024x1024.jpg') center/cover no-repeat;
+    color: #fff;
+    padding: 80px 0 20px;
+}
+
+.footer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-logo {
+    text-align: justify;
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff3c3c;
+}
+
+.footer-text {
+    text-align: justify;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.footer-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.footer-title::after {
+    content: "";
+    width: 50px;
+    height: 3px;
+    background: #28a745;
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+}
+
+.footer-links li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #28a745;
+}
+
+.contact-box {
+    display: flex;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: #28a745;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 40px;
+    padding-top: 15px;
+    color: #aaa;
+}
+
+/* Floating Buttons */
+/* ================= FLOAT BUTTON BASE ================= */
+
+/* ================= FLOAT BUTTON BASE ================= */
+
+.float-btn {
+    position: fixed;
+    right: 0;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 30px 0 0 30px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    z-index: 999;
+    font-family: sans-serif;
+}
+
+/* Icon */
+.float-btn i {
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #fff;
+    margin: 5px;
+}
+
+/* Text */
+.float-btn span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    margin-left: 5px;
+    transition: 0.3s ease;
+}
+
+/* Expand only for call & whatsapp */
+.call-btn:hover,
+.whatsapp:hover {
+    width: 130px;
+}
+
+.call-btn:hover span,
+.whatsapp:hover span {
+    opacity: 1;
+}
+
+/* ================= CALL BUTTON ================= */
+
+.call-btn {
+    bottom: 200px;
+    background: #0d6efd;
+}
+
+.call-btn i {
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.call-btn:hover {
+    background: #0b5ed7;
+}
+
+/* ================= WHATSAPP BUTTON ================= */
+
+.whatsapp {
+    bottom: 140px;
+    background: #25D366;
+}
+
+.whatsapp i {
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.whatsapp:hover {
+    background: #1ebe5d;
+}
+
+/* ================= SCROLL TOP BUTTON ================= */
+
+.scroll-top {
+    bottom: 0px;
+    background: transparent;   /* No background */
+    border: 2px solid #198754; /* Only border */
+    border-radius: 50%;        /* Full circle */
+    width: 50px;
+    height: 50px;
+    justify-content: center;
+    transition: none;          /* ❌ No animation */
+    cursor: pointer;
+}
+
+/* Remove hover expansion */
+.scroll-top:hover {
+    width: 50px;
+}
+
+/* Scroll icon color */
+.scroll-top i {
+    color: #198754;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    .about-title {
+        text-align: center;
+    }
+    .about-text {
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+  <div class="container">
+    
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fa-solid fa-bolt text-warning"></i> Valki Enterprise
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#company">Company Details</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">Product List</a></li>
+        <li class="nav-item"><a class="nav-link" href="#iso">ISO Certified</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-warning ms-3 fw-bold">Get Quote</a>
+    </div>
+  </div>
+</nav>
+<!-- HERO -->
+<section class="video-section">
+    <video autoplay muted loop playsinline class="background-video">
+        <source src="asset/nut.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <div class="content">
+        <h5 class="welcome-text">WELCOME TO</h5>
+        <h1 class="main-name">VALAKI ENTERPRISE</h1>
+        <p>Precision Fasteners | Industrial Strength | Trusted Quality</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<!-- ABOUT SECTION -->
+<section class="about-section">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Image Side -->
+      <div class="col-md-6 position-relative mb-4 mb-md-0" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=900&q=80"
+             class="img-fluid rounded about-img">
+
+        <!-- Floating Experience Badge -->
+        <div class="experience-box">
+          <h2>10+</h2>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+
+      <!-- Content Side -->
+      <div class="col-md-6 text-white" data-aos="fade-left">
+        <h2 class="about-title">About <span>Valaki Enterprise</span></h2>
+        <p class="about-text">
+          Valaki Enterprise is a trusted manufacturer and supplier of
+          premium quality nuts, bolts and industrial fasteners.
+          We specialize in delivering high-strength fastening solutions
+          for construction, infrastructure and industrial applications.
+        </p>
+
+        <div class="row mt-4">
+          <div class="col-6">
+            <ul class="about-list">
+              <li>✔ ISO Certified Company</li>
+              <li>✔ Advanced Machinery</li>
+              <li>✔ Bulk Production Capacity</li>
+            </ul>
+          </div>
+          <div class="col-6">
+            <ul class="about-list">
+              <li>✔ Quality Testing</li>
+              <li>✔ Timely Delivery</li>
+              <li>✔ Competitive Pricing</li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-warning mt-4 px-4 py-2">
+          Contact Us
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- VISION SECTION -->
+<section class="section-padding bg-light">
+  <div class="container">
+    
+    <div class="row align-items-center">
+      
+      <!-- Image -->
+      <div class="col-md-6 mb-4 mb-md-0" data-aos="fade-right">
+        <img src="asset/omar-sobhy-nasef-0dy0i_je0q8-unsplash.jpg" 
+             class="img-fluid rounded shadow vision-img">
+      </div>
+
+      <!-- Content -->
+      <div class="col-md-6" data-aos="fade-left">
+        <h2 class="section-heading">Our Vision</h2>
+        <p class="section-text">
+          To become a leading and most trusted manufacturer of high-quality
+          industrial fasteners across India and global markets.
+          We aim to deliver precision, durability and innovation
+          in every product we manufacture.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MISSION SECTION -->
+<section class="section-padding">
+  <div class="container">
+    
+    <div class="row align-items-center">
+      
+      <!-- Content -->
+      <div class="col-md-6 order-md-1 order-2" data-aos="fade-right">
+        <h2 class="section-heading">Our Mission</h2>
+        <p class="section-text">
+          To provide superior quality nuts, bolts and fastening solutions
+          through advanced manufacturing processes,
+          timely delivery and customer-focused service.
+          We are committed to excellence, safety and long-term partnerships.
+        </p>
+      </div>
+
+      <!-- Image -->
+      <div class="col-md-6 order-md-2 order-1 mb-4 mb-md-0" data-aos="fade-left">
+        <img src="asset/adrian-global-studio-iXQyKDcyNVY-unsplash.jpg" 
+             class="img-fluid rounded shadow mission-img">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section-padding">
+<div class="container">
+<h2 class="section-title">Our Products</h2>
+<div class="row g-4">
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card product-card">
+<img src="asset/adrian-global-studio-iXQyKDcyNVY-unsplash.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Hex Bolt</h5>
+</div>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card product-card">
+<img src="asset/gettyimages-92233384-1024x1024.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Hex Nut</h5>
+</div>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card product-card">
+<img src="asset/omar-sobhy-nasef-0dy0i_je0q8-unsplash.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Industrial Washer</h5>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="bg-dark text-white section-padding">
+<div class="container">
+<h2 class="section-title">Why Choose Us</h2>
+<div class="row text-center">
+<div class="col-md-4" data-aos="fade-up">
+<div class="icon-box"><i class="fas fa-award"></i></div>
+<h5>ISO Certified</h5>
+</div>
+<div class="col-md-4" data-aos="fade-up">
+<div class="icon-box"><i class="fas fa-truck"></i></div>
+<h5>On Time Delivery</h5>
+</div>
+<div class="col-md-4" data-aos="fade-up">
+<div class="icon-box"><i class="fas fa-cogs"></i></div>
+<h5>Precision Engineering</h5>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COUNTER -->
+<section class="section-padding text-center">
+<div class="container">
+<div class="row">
+<div class="col-md-3">
+<h2 class="counter" data-target="500">0</h2>
+<p>Clients</p>
+</div>
+<div class="col-md-3">
+<h2 class="counter" data-target="10">0</h2>
+<p>Years Experience</p>
+</div>
+<div class="col-md-3">
+<h2 class="counter" data-target="1000">0</h2>
+<p>Products</p>
+</div>
+<div class="col-md-3">
+<h2 class="counter" data-target="50">0</h2>
+<p>Dealers</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<!-- ================= FOOTER ================= -->
+<footer class="footer-section">
+<div class="footer-overlay"></div>
+
+<div class="container footer-content">
+<div class="row">
+
+<!-- Column 1 -->
+<div class="col-md-3">
+<h4 class="footer-logo">⚙ Valaki Enterprise</h4>
+<p class="footer-text">
+Trusted supplier of premium nuts, bolts & fastening solutions.
+</p>
+</div>
+
+<!-- Column 2 -->
+<div class="col-md-3" style="text-align: justify;" >
+<h5 class="footer-title">Quick Links</h5>
+<ul class="footer-links p-0">
+<li><a  href="#home">Home</a></li>
+        <li ><a  href="#company">Company Details</a></li>
+        <li ><a  href="#products">Product List</a></li>
+        <li ><a  href="#iso">ISO Certified</a></li>
+        <li ><a  href="#contact">Contact</a></li>
+</ul>
+</div>
+
+<!-- Column 3 -->
+<div class="col-md-3"  style="text-align: justify;">
+<h5 class="footer-title">Contact Us</h5>
+
+<div class="contact-box">
+<div class="contact-icon"><i class="fas fa-phone"></i></div>
+<div>
+<strong>Call</strong><br>
++91-9309552327
+</div>
+</div>
+
+<div class="contact-box">
+<div class="contact-icon"><i class="fas fa-envelope"></i></div>
+<div>
+<strong>Email</strong><br>
+valakienterprise.com
+</div>
+</div>
+
+<div class="contact-box">
+<div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+<div>
+<strong>Address</strong><br>
+Shop No. 2-3, Krishna Palace,<br>
+Ambad, Nashik – 422010
+</div>
+</div>
+
+</div>
+
+<!-- Column 4 -->
+<div class="col-md-3"  style="text-align: justify;">
+<h5 class="footer-title">Map Location</h5>
+<div class="map">
+<iframe 
+src="https://www.google.com/maps?q=Nashik,Maharashtra&output=embed">
+</iframe>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+Copyrights © 2026 valakienterprise All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<!-- Floating Buttons -->
+<a href="https://wa.me/917977851939" class="float-btn whatsapp">
+    <i class="fab fa-whatsapp"></i>
+    <span>WhatsApp</span>
+</a>
+
+<a href="tel:+917977851939" class="float-btn call-btn">
+    <i class="fas fa-phone"></i>
+    <span>Call Us</span>
+</a>
+
+<div class="float-btn scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init();
+
+/* Counter Animation */
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+    const update = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = target / 200;
+        if(count < target){
+            counter.innerText = Math.ceil(count + speed);
+            setTimeout(update, 10);
+        } else {
+            counter.innerText = target;
+        }
+    }
+    update();
+});
+</script>
+
+</body>
+</html>

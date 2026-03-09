@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valaki Enterprise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #ffc107;
+  --gold-dark: #e0a800;
+  --dark: #0e0e0e;
+  --dark2: #181818;
+  --dark3: #222;
+  --text-light: #e0e0e0;
+  --green: #28a745;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: #fff;
+  color: #222;
+  scroll-behavior: smooth;
+}
+
+/* ===== NAVBAR ===== */
+.custom-navbar {
+  background: rgba(10,10,10,0.96);
+  backdrop-filter: blur(10px);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,193,7,0.15);
+  transition: all 0.4s;
+}
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: #fff !important;
+}
+.navbar-brand span { color: var(--gold); }
+.navbar-nav .nav-link {
+  color: #ccc !important;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-left: 12px;
+  position: relative;
+  transition: 0.3s;
+}
+.navbar-nav .nav-link::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+.navbar-nav .nav-link:hover { color: var(--gold) !important; }
+.navbar-nav .nav-link:hover::after { width: 100%; }
+.scrolled { background: #000 !important; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+
+/* ===== HERO ===== */
+.video-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.background-video {
+  position: absolute;
+  top: 50%; left: 50%;
+  min-width: 100%; min-height: 100%;
+  transform: translate(-50%,-50%);
+  object-fit: cover;
+  z-index: -2;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.85) 40%, rgba(255,193,7,0.08) 100%);
+  z-index: -1;
+}
+
+/* Diagonal accent */
+.overlay::after {
+  content: "";
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 50%, rgba(255,193,7,0.06) 50%);
+}
+
+.hero-content {
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(255,193,7,0.4);
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #ffc107 0%, #ffffff 50%, #ffc107 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite, fadeUp 1s ease 0.2s both;
+}
+.hero-sub {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-top: 16px;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 36px;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.btn-gold {
+  background: var(--gold);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 3px;
+  border: none;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn-gold:hover { background: var(--gold-dark); color: #000; transform: translateY(-2px); }
+.btn-outline-gold {
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 3px;
+  background: transparent;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn-outline-gold:hover { background: rgba(255,193,7,0.1); color: var(--gold); transform: translateY(-2px); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #aaa;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: fadeUp 1s ease 1s both;
+}
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 1.8s ease infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== ABOUT ===== */
+.about-section {
+  background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 100%);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.about-section::before {
+  content: "VALAKI";
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: 18vw;
+  font-weight: 900;
+  color: rgba(255,255,255,0.02);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.about-img-wrap {
+  position: relative;
+  display: inline-block;
+}
+.about-img {
+  border-radius: 4px;
+  transition: 0.5s;
+  width: 100%;
+}
+.about-img:hover { transform: scale(1.02); }
+.about-img-wrap::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: -12px;
+  right: 12px; bottom: 12px;
+  border: 2px solid rgba(255,193,7,0.4);
+  border-radius: 4px;
+  z-index: 0;
+}
+.exp-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--gold);
+  color: #000;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(255,193,7,0.4);
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+.exp-badge .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; line-height: 1; }
+.exp-badge .lbl { font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-h {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.section-h span { color: var(--gold); }
+.about-para { color: #999; line-height: 1.9; font-size: 0.95rem; }
+.check-list { list-style: none; padding: 0; margin: 24px 0 0; }
+.check-list li {
+  color: #ccc;
+  font-size: 0.9rem;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.check-list li i { color: var(--gold); font-size: 0.8rem; }
+
+/* ===== VISION / MISSION ===== */
+.vm-section { padding: 100px 0; }
+.vm-section.bg-alt { background: #f8f8f8; }
+.vm-img {
+  border-radius: 4px;
+  width: 100%;
+  transition: 0.4s;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+}
+.vm-img:hover { transform: scale(1.03); }
+.vm-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.vm-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  color: #111;
+}
+.vm-heading::after {
+  content: "";
+  width: 60px; height: 3px;
+  background: var(--gold);
+  display: block;
+  margin-top: 14px;
+}
+.vm-text { color: #666; line-height: 1.9; font-size: 0.95rem; }
+
+/* ===== PRODUCTS ===== */
+.products-section {
+  padding: 100px 0;
+  background: var(--dark);
+}
+.prod-tag {
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.prod-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: #fff;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.product-card {
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: 0.4s;
+  position: relative;
+}
+.product-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--gold);
+  transition: 0.4s;
+}
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-color: rgba(255,193,7,0.2); }
+.product-card:hover::after { width: 100%; }
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+.product-card:hover img { transform: scale(1.06); }
+.product-card .card-body {
+  padding: 20px;
+  text-align: center;
+}
+.product-card h5 {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.product-card p { color: #888; font-size: 0.85rem; }
+.product-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: var(--gold);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ===== WHY CHOOSE ===== */
+.why-section { padding: 100px 0; background: #fff; }
+.why-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); display: block; text-align: center; margin-bottom: 10px; }
+.why-heading { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); color: #111; text-align: center; margin-bottom: 60px; }
+
+.feature-card {
+  padding: 40px 30px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  text-align: center;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,193,7,0.05), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+.feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); border-color: rgba(255,193,7,0.3); }
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, #0e0e0e, #333);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+  color: var(--gold);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transition: 0.4s;
+}
+.feature-card:hover .feature-icon { transform: rotate(10deg) scale(1.1); box-shadow: 0 12px 30px rgba(255,193,7,0.2); }
+.feature-card h5 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 10px; color: #111; }
+.feature-card p { color: #888; font-size: 0.88rem; line-height: 1.7; }
+
+/* ===== STATS ===== */
+.stats-section {
+  background: var(--dark);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stat-item { text-align: center; position: relative; }
+.stat-item + .stat-item::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 20%; height: 60%; width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--gold);
+  line-height: 1;
+  display: block;
+}
+.stat-label { color: #aaa; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 8px; }
+
+/* ===== FOOTER ===== */
+.footer-section {
+  background: #080808;
+  color: #fff;
+  padding: 80px 0 0;
+  border-top: 1px solid rgba(255,193,7,0.15);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.footer-logo span { color: var(--gold); }
+.footer-text { color: #666; line-height: 1.9; font-size: 0.88rem; }
+.footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: #fff;
+  margin-bottom: 24px;
+  position: relative;
+  padding-bottom: 12px;
+}
+.footer-title::after { content: ""; width: 40px; height: 2px; background: var(--gold); position: absolute; left: 0; bottom: 0; }
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { color: #666; text-decoration: none; font-size: 0.88rem; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+.footer-links a:hover { color: var(--gold); padding-left: 4px; }
+.footer-links a::before { content: "—"; font-size: 0.7rem; opacity: 0.4; }
+.contact-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.c-icon {
+  width: 42px; height: 42px;
+  background: rgba(255,193,7,0.1);
+  border: 1px solid rgba(255,193,7,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.c-text strong { display: block; color: #fff; font-size: 0.82rem; margin-bottom: 2px; }
+.c-text span { color: #666; font-size: 0.82rem; }
+.footer-map iframe { width: 100%; height: 200px; border-radius: 6px; border: 0; opacity: 0.85; }
+.footer-bottom {
+  margin-top: 60px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom p { color: #555; font-size: 0.8rem; margin: 0; }
+
+/* ===== FLOAT BUTTONS ===== */
+.float-btn {
+  position: fixed;
+  right: 0;
+  height: 48px;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 30px 0 0 30px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  z-index: 999;
+}
+.float-btn i { min-width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; margin: 5px; }
+.float-btn span { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; opacity: 0; transition: 0.3s; }
+.call-btn { bottom: 192px; background: #0d6efd; }
+.call-btn:hover { width: 130px; background: #0b5ed7; }
+.call-btn:hover span { opacity: 1; }
+.whatsapp { bottom: 132px; background: #25D366; }
+.whatsapp:hover { width: 130px; background: #1ebe5d; }
+.whatsapp:hover span { opacity: 1; }
+.scroll-top {
+  bottom: 72px; background: transparent;
+  border: 2px solid var(--gold); border-radius: 50%;
+  width: 48px; height: 48px; justify-content: center;
+  cursor: pointer;
+}
+.scroll-top i { color: var(--gold); }
+.scroll-top:hover { width: 48px; background: rgba(255,193,7,0.08); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .about-section::before { display: none; }
+  .stat-item + .stat-item::before { display: none; }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
+
+/* Smooth AOS fade */
+[data-aos] { transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fa-solid fa-bolt text-warning me-1"></i> <span>Valki</span> Enterprise
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-gold ms-3 d-none d-lg-inline-block" style="font-size:0.78rem; padding:11px 24px; border-radius:3px; text-decoration:none;">Get Quote →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="video-section" id="home">
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="asset/nut.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Precision Fasteners Since 2014</div>
+    <h1 class="hero-title">VALAKI<br>ENTERPRISE</h1>
+    <p class="hero-sub">Industrial Strength · Trusted Quality · On-Time Delivery</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-gold">Explore Products</a>
+      <a href="#contact" class="btn-outline-gold">Get a Quote</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6" data-aos="fade-right" data-aos-duration="900">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=900&q=80" class="about-img" alt="Factory">
+          <div class="exp-badge">
+            <div class="num">10+</div>
+            <div class="lbl">Years of<br>Excellence</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-left" data-aos-duration="900">
+        <span class="section-tag">— Who We Are</span>
+        <h2 class="section-h">About <span>Valaki</span><br>Enterprise</h2>
+        <p class="about-para">Valaki Enterprise is a trusted manufacturer and supplier of premium quality nuts, bolts and industrial fasteners. We specialize in delivering high-strength fastening solutions for construction, infrastructure and industrial applications across India and beyond.</p>
+        <ul class="check-list">
+          <li><i class="fas fa-check"></i> ISO Certified Manufacturing</li>
+          <li><i class="fas fa-check"></i> Advanced CNC Machinery</li>
+          <li><i class="fas fa-check"></i> Bulk Production Capacity</li>
+          <li><i class="fas fa-check"></i> Rigorous Quality Testing</li>
+          <li><i class="fas fa-check"></i> Competitive Pricing & Timely Delivery</li>
+        </ul>
+        <a href="#contact" class="btn-gold d-inline-block mt-4" style="border-radius:3px;">Contact Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vm-section bg-alt" id="vision">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6" data-aos="fade-right" data-aos-duration="900">
+        <img src="asset/omar-sobhy-nasef-0dy0i_je0q8-unsplash.jpg" alt="Vision" class="vm-img"
+          onerror="this.src='https://images.unsplash.com/photo-1581092919537-7f5d79e91bc1?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="col-md-6" data-aos="fade-left" data-aos-duration="900">
+        <span class="vm-tag">— Our Vision</span>
+        <h2 class="vm-heading">Leading the Future<br>of Fasteners</h2>
+        <p class="vm-text">To become the most trusted manufacturer of high-quality industrial fasteners across India and global markets. We aim to deliver precision, durability and innovation in every product we manufacture — driving the infrastructure of tomorrow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="vm-section" id="mission">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6 order-md-1 order-2" data-aos="fade-right" data-aos-duration="900">
+        <span class="vm-tag">— Our Mission</span>
+        <h2 class="vm-heading">Excellence in Every<br>Fastener</h2>
+        <p class="vm-text">To provide superior quality nuts, bolts and fastening solutions through advanced manufacturing processes, timely delivery and customer-focused service. We are committed to excellence, safety and long-term partnerships built on trust.</p>
+      </div>
+      <div class="col-md-6 order-md-2 order-1" data-aos="fade-left" data-aos-duration="900">
+        <img src="asset/adrian-global-studio-iXQyKDcyNVY-unsplash.jpg" alt="Mission" class="vm-img"
+          onerror="this.src='https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="container">
+    <span class="prod-tag">— What We Make</span>
+    <h2 class="prod-heading">Our Products</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card">
+          <div class="product-badge">Premium</div>
+          <img src="asset/adrian-global-studio-iXQyKDcyNVY-unsplash.jpg" alt="Hex Bolt"
+            onerror="this.src='https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80'">
+          <div class="card-body">
+            <h5>Hex Bolt</h5>
+            <p>High-tensile hex bolts for structural & industrial use</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="product-card">
+          <div class="product-badge">Popular</div>
+          <img src="asset/gettyimages-92233384-1024x1024.jpg" alt="Hex Nut"
+            onerror="this.src='https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80'">
+          <div class="card-body">
+            <h5>Hex Nut</h5>
+            <p>Precision-threaded hex nuts in multiple grades & sizes</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="product-card">
+          <div class="product-badge">Industrial</div>
+          <img src="asset/omar-sobhy-nasef-0dy0i_je0q8-unsplash.jpg" alt="Washer"
+            onerror="this.src='https://images.unsplash.com/photo-1581092919537-7f5d79e91bc1?auto=format&fit=crop&w=600&q=80'">
+          <div class="card-body">
+            <h5>Industrial Washer</h5>
+            <p>Flat & spring washers for load distribution & vibration resistance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section" id="why">
+  <div class="container">
+    <span class="why-tag">— Why Valaki</span>
+    <h2 class="why-heading">Built on Trust & Precision</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-award"></i></div>
+          <h5>ISO Certified</h5>
+          <p>Our processes meet international quality standards, ensuring every product is manufactured to spec.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-truck"></i></div>
+          <h5>On-Time Delivery</h5>
+          <p>We understand your production schedule. Our logistics ensure your orders arrive when promised.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+          <h5>Precision Engineering</h5>
+          <p>CNC-controlled machinery and skilled engineers deliver tolerances that meet the tightest specifications.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h5>Quality Testing</h5>
+          <p>Every batch undergoes rigorous mechanical and dimensional testing before leaving our facility.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-rupee-sign"></i></div>
+          <h5>Competitive Pricing</h5>
+          <p>Direct manufacturer pricing with no middlemen — maximum value for your procurement budget.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+          <h5>Long-term Partnerships</h5>
+          <p>We build lasting relationships with clients, offering dedicated support and custom solutions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3 stat-item" data-aos="fade-up">
+        <span class="stat-number counter" data-target="500">0</span>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="100">
+        <span class="stat-number counter" data-target="10">0</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="200">
+        <span class="stat-number counter" data-target="1000">0</span>
+        <div class="stat-label">Product Variants</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="300">
+        <span class="stat-number counter" data-target="50">0</span>
+        <div class="stat-label">Active Dealers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-section" id="contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-md-3">
+        <div class="footer-logo"><span>⚙</span> Valaki Enterprise</div>
+        <p class="footer-text">Trusted supplier of premium nuts, bolts & fastening solutions serving industrial clients since 2014.</p>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Contact Us</h5>
+        <div class="contact-row">
+          <div class="c-icon"><i class="fas fa-phone"></i></div>
+          <div class="c-text"><strong>Call Us</strong><span>+91-9309552327</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon"><i class="fas fa-envelope"></i></div>
+          <div class="c-text"><strong>Email</strong><span>info@valakienterprise.com</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="c-text"><strong>Address</strong><span>Shop No. 2-3, Krishna Palace,<br>Ambad, Nashik – 422010</span></div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <h5 class="footer-title">Our Location</h5>
+        <div class="footer-map">
+          <iframe src="https://www.google.com/maps?q=Nashik,Maharashtra&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Valaki Enterprise · All Rights Reserved</p>
+      <p>Nashik, Maharashtra, India</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<a href="https://wa.me/917977851939" class="float-btn whatsapp">
+  <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+</a>
+<a href="tel:+917977851939" class="float-btn call-btn">
+  <i class="fas fa-phone"></i><span>Call Us</span>
+</a>
+<div class="float-btn scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 800, once: true, offset: 80 });
+
+// Sticky navbar
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// Counter animation - triggered on scroll into view
+const counters = document.querySelectorAll('.counter');
+let countersStarted = false;
+
+function startCounters() {
+  if (countersStarted) return;
+  countersStarted = true;
+  counters.forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    let count = 0;
+    const step = Math.max(1, Math.ceil(target / 120));
+    const interval = setInterval(() => {
+      count = Math.min(count + step, target);
+      counter.textContent = count;
+      if (count >= target) clearInterval(interval);
+    }, 16);
+  });
+}
+
+const statsSection = document.querySelector('.stats-section');
+const observer = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) startCounters();
+}, { threshold: 0.3 });
+observer.observe(statsSection);
+</script>
+</body>
+</html>
